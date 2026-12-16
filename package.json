@@ -1,0 +1,16 @@
+{
+  "name": "wokwi-liquid-glass-manager",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Liquid Glass dashboard for managing local Wokwi projects and running Wokwi CLI simulations.",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "adm-zip": "^0.5.16",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}

@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080b12"><title>Wokwi Glass Manager</title><link rel="stylesheet" href="/style.css"></head>
+<body>
+<div class="ambient a1"></div><div class="ambient a2"></div>
+<div id="login" class="login-wrap"><section class="glass login-card"><div class="logo-mark">W</div><p class="eyebrow">WORKSPACE ACCESS</p><h1>Welcome back.</h1><p class="muted">Masuk ke Wokwi Glass Manager.</p><form id="loginForm"><input id="password" type="password" placeholder="Dashboard password" autocomplete="current-password" required><button class="primary wide">Unlock workspace <span>↗</span></button></form><p id="loginError" class="error"></p></section></div>
+<div id="app" class="app hidden">
+<aside class="sidebar glass">
+  <div class="brand"><div class="logo-mark small">W</div><div><b>Wokwi Glass</b><small>PROJECT MANAGER</small></div></div>
+  <div class="side-label">WORKSPACE</div><button class="nav active" data-view="projects"><span>▦</span> Projects <kbd>⌘1</kbd></button><button class="nav" data-view="settings"><span>◉</span> Settings</button>
+  <div class="side-bottom"><div class="status-dot"></div><div><b>Local workspace</b><small>Private session</small></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><div><p class="eyebrow">YOUR WORKSPACE</p><h2 id="pageTitle">Projects</h2></div><div class="top-actions"><span class="connection"><i></i> Workspace ready</span><button class="icon-btn" id="themeBtn" title="Toggle theme">◐</button><div class="avatar">S</div></div></header>
+<section id="projectsView">
+  <div class="hero glass"><div class="hero-copy"><span class="pill"><i></i> ARDUINO WORKSPACE</span><h1>Build something<br><em>brilliant.</em></h1><p>Kelola project Arduino dan jalankan simulasi Wokwi dari satu tempat.</p><div class="hero-actions"><button class="primary" id="uploadBtn">＋ Import project</button><button class="secondary" id="browseBtn">Explore projects <span>↗</span></button></div></div><div class="hero-art"><div class="orb"></div><div class="chip"><span>UNO</span><b>ARDUINO</b><small>REV 3</small></div><div class="floating f1">⌁ <small>SIMULATION</small></div><div class="floating f2">01 <small>WORKSPACE</small></div></div></div>
+  <div class="stats"><div class="stat glass"><span>PROJECTS</span><b id="projectCount">0</b><small>Your saved work</small></div><div class="stat glass"><span>WOKWI TOKEN</span><b id="tokenState">Not set</b><small>CI connection</small></div><div class="stat glass"><span>SIMULATOR</span><b>CLI</b><small>Cloud simulation</small></div></div>
+  <div class="section-head"><div><p class="eyebrow">LIBRARY</p><h3>Your projects</h3></div><div class="search-wrap">⌕ <input id="search" placeholder="Search projects..."></div></div>
+  <div id="projectGrid" class="project-grid"></div><div id="empty" class="empty glass"><div class="empty-icon">＋</div><h3>No projects yet</h3><p>Import file ZIP project Arduino untuk mulai.</p><button class="primary" id="emptyUpload">Import your first project</button></div>
+</section>
+<section id="settingsView" class="hidden">
+ <div class="settings-grid"><div class="glass settings-card"><p class="eyebrow">CONNECTION</p><h3>Wokwi CI Token</h3><p class="muted">Token dipakai oleh backend saat menjalankan Wokwi CLI. Token tidak dikirim ke browser setelah disimpan.</p><label>API TOKEN</label><div class="token-row"><input id="wokwiToken" type="password" placeholder="wok_••••••••••••••••"><button class="secondary" id="showToken">Show</button></div><button class="primary" id="saveToken">Save token</button><p id="tokenMessage" class="muted tiny"></p><a href="https://wokwi.com/dashboard/ci" target="_blank" rel="noreferrer">Open Wokwi CI Dashboard ↗</a></div>
+ <div class="glass settings-card"><p class="eyebrow">SIMULATOR</p><h3>Wokwi CLI</h3><p class="muted">CLI menjalankan project yang memiliki diagram dan firmware hasil compile.</p><div class="info-line"><span>Command</span><b>wokwi-cli</b></div><div class="info-line"><span>Default timeout</span><b>30 seconds</b></div><div class="info-line"><span>Project config</span><b>wokwi.toml</b></div></div></div>
+ <div class="glass notice"><b>Security note</b><p>Gunakan dashboard ini secara lokal atau di server pribadi. Jangan publikasikan server tanpa proteksi akses yang kuat. Jangan bagikan token Wokwi kepada siapa pun.</p></div>
+</section>
+</main>
+</div>
+<input type="file" id="zipInput" accept=".zip,application/zip" hidden>
+<div id="editorModal" class="modal hidden"><div class="modal-panel glass editor-panel"><header><div><p class="eyebrow">PROJECT WORKSPACE</p><h3 id="editorTitle">Project</h3></div><button class="icon-btn" id="closeEditor">×</button></header><div class="editor-layout"><aside id="fileList" class="file-list"></aside><div class="editor-main"><div class="editor-toolbar"><span id="currentFile">Select a file</span><div><button class="secondary small-btn" id="saveFile">Save changes</button><button class="primary small-btn" id="runSim">▶ Run simulation</button></div></div><textarea id="codeEditor" spellcheck="false" placeholder="Pilih file untuk mulai mengedit..."></textarea><div class="console"><div class="console-head"><span>SIMULATION OUTPUT</span><button id="stopSim" class="text-btn">Stop</button></div><pre id="consoleOutput">Belum ada output.</pre></div></div></div></div></div>
+<div id="toast" class="toast"></div>
+<script src="/app.js"></script></body></html>
